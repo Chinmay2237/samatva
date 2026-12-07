@@ -94,14 +94,9 @@ void main() {
       SharedPreferences.setMockInitialValues(<String, Object>{'baseUrl': _api});
 
       await tester.pumpWidget(const SamatvaApp());
-      await tester.pump(const Duration(milliseconds: 1300));
-      await tester.pump(const Duration(milliseconds: 800));
-      expect(find.byType(TextField), findsNWidgets(2));
-      await tester.enterText(find.byType(TextField).at(0), 'aarav@demo.app');
-      await tester.enterText(find.byType(TextField).at(1), 'demo1234');
-      await tester.testTextInput.receiveAction(TextInputAction.done);
-
-      for (var i = 0; i < 40; i++) {
+      // No sign-in step any more: boot() starts the local session on its
+      // own, so we just wait for the ledger to land.
+      for (var i = 0; i < 50; i++) {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 150)),
         );

@@ -53,7 +53,7 @@ class _AuroraBackgroundState extends State<AuroraBackground>
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0xFF070B14), Color(0xFF04070C)],
+                colors: [Color(0xFF0A0C0D), Color(0xFF050606)],
               ),
             ),
           ),
@@ -107,6 +107,8 @@ class _AuroraPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
 
+    // One faint mint bloom drifting at the top, one whisper of slate at the
+    // corner — calm, not colourful.
     bloom(
       Offset(
         w * (0.16 + 0.05 * math.sin(t * tau)),
@@ -114,34 +116,16 @@ class _AuroraPainter extends CustomPainter {
       ),
       w * 0.72,
       AppColors.mint,
-      0.20,
+      0.10,
     );
     bloom(
       Offset(
-        w * (0.94 + 0.04 * math.cos(t * tau * 0.7)),
-        h * (0.30 + 0.05 * math.sin(t * tau * 0.9)),
+        w * (0.92 + 0.04 * math.cos(t * tau * 0.7)),
+        h * (0.94 + 0.04 * math.sin(t * tau * 0.9)),
       ),
       w * 0.62,
-      AppColors.iris,
-      0.22,
-    );
-    bloom(
-      Offset(
-        w * (0.12 + 0.05 * math.cos(t * tau * 0.6)),
-        h * (0.92 + 0.04 * math.sin(t * tau)),
-      ),
-      w * 0.68,
-      AppColors.coral,
-      0.13,
-    );
-    bloom(
-      Offset(
-        w * (0.78 + 0.06 * math.sin(t * tau * 0.5)),
-        h * 0.98,
-      ),
-      w * 0.55,
-      AppColors.sky,
-      0.10,
+      const Color(0xFF5A6B82),
+      0.07,
     );
   }
 

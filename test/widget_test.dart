@@ -17,13 +17,18 @@ void main() {
     expect(find.text('Samatva'), findsOneWidget);
   });
 
-  testWidgets('splash gives way to the auth screen when signed out',
+  testWidgets('splash gives way to the shell — there is no sign-in screen',
       (tester) async {
     await tester.pumpWidget(const SamatvaApp());
-    await tester.pump(const Duration(milliseconds: 1300));
-    await tester.pump(const Duration(milliseconds: 700));
+    // Boot runs in the background (local session attempt against the mock
+    // HTTP client fails fast); pump until the shell nav appears.
+    for (var i = 0; i < 40; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+      if (find.text('Circles').evaluate().isNotEmpty) break;
+    }
 
-    expect(find.text('Sign in'), findsWidgets);
+    expect(find.text('Circles'), findsWidgets);
+    expect(find.text('Sign in'), findsNothing);
   });
 
   testWidgets('theme exposes the midnight canvas', (tester) async {

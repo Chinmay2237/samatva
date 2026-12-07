@@ -17,20 +17,6 @@ import '../widgets/motion.dart';
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key});
 
-  Future<void> _logout(BuildContext context) async {
-    final ok = await showGlassConfirm(
-      context: context,
-      title: 'Sign out?',
-      message:
-          'Your ledger stays on the server. Sign back in with your email and password.',
-      confirmText: 'Sign out',
-      destructive: true,
-      icon: Icons.logout_rounded,
-    );
-    if (!ok || !context.mounted) return;
-    await AppScope.read(context).logout();
-  }
-
   Future<void> _editName(BuildContext context) async {
     final store = AppScope.read(context);
     final controller = TextEditingController(text: store.user?.name ?? '');
@@ -293,16 +279,6 @@ class ProfileView extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 26),
-                Reveal(
-                  delay: const Duration(milliseconds: 300),
-                  child: SecondaryButton(
-                    label: 'Sign out',
-                    icon: Icons.logout_rounded,
-                    accent: AppColors.coral,
-                    onPressed: () => _logout(context),
-                  ),
-                ),
-                const SizedBox(height: 18),
                 Center(
                   child: GestureDetector(
                     onLongPress: () {

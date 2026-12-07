@@ -41,6 +41,15 @@ class AppStore extends ChangeNotifier {
         await _prefs!.remove('token');
       }
     }
+    if (api.token == null) {
+      // No sign-in screen: start the built-in local ledger session. The
+      // backend still authenticates every request; the user just never
+      // sees a login form. Silent if the server is unreachable — the
+      // shell will surface its retry state instead.
+      try {
+        await demoLogin().timeout(const Duration(seconds: 6));
+      } catch (_) {}
+    }
     booting = false;
     notifyListeners();
   }

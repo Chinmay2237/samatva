@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 
 import 'core/store.dart';
 import 'core/theme.dart';
-import 'ui/screens/auth_screen.dart';
 import 'ui/screens/shell_screen.dart';
 import 'ui/screens/splash_screen.dart';
 
@@ -123,12 +122,11 @@ class _RootGateState extends State<RootGate> {
     if (stillSplashing) {
       stage = 'splash';
       child = const SplashScreen();
-    } else if (store.isAuthed) {
+    } else {
+      // No auth gate: boot() starts the local session, so the shell is
+      // always the destination after the splash.
       stage = 'shell';
       child = const ShellScreen();
-    } else {
-      stage = 'auth';
-      child = const AuthScreen();
     }
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
