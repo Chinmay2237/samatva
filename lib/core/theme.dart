@@ -1,0 +1,290 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+/// Samatva's design tokens.
+///
+/// The palette is built around a deep midnight canvas, mint light and
+/// periwinkle glass. Every accent is tuned for contrast on dark surfaces.
+class AppColors {
+  AppColors._();
+
+  static const bg = Color(0xFF05080F);
+  static const bgLift = Color(0xFF0A0F1A);
+  static const bgCard = Color(0xFF101725);
+
+  static const ink = Color(0xFFF5F8FC);
+  static const inkSoft = Color(0xFFC2CCDB);
+  static const inkDim = Color(0xFF8D9AB0);
+  static const inkFaint = Color(0xFF5E6B80);
+
+  static const mint = Color(0xFF44E8C5);
+  static const mintDeep = Color(0xFF12B69B);
+  static const iris = Color(0xFF9A9BFF);
+  static const irisDeep = Color(0xFF6C6CF0);
+  static const coral = Color(0xFFFF8A9C);
+  static const coralDeep = Color(0xFFF25C76);
+  static const amber = Color(0xFFFFCE7C);
+  static const sky = Color(0xFF7FD4FF);
+  static const violet = Color(0xFFC9A2FF);
+  static const rose = Color(0xFFFF7FA8);
+  static const lime = Color(0xFFC5F07A);
+
+  static const positive = mint;
+  static const negative = coral;
+
+  static const glassBorder = Color(0x1FFFFFFF);
+  static const glassTop = Color(0x1AFFFFFF);
+  static const glassBottom = Color(0x0AFFFFFF);
+  static const divider = Color(0x14FFFFFF);
+
+  static const brandGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [mint, Color(0xFF7BE5D0), iris],
+  );
+
+  static const warmGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [amber, coral],
+  );
+
+  static const deepGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF0B1424), Color(0xFF070B14)],
+  );
+
+  /// Colour for a user's avatar, keyed by the API's avatarColor index.
+  static const avatarColors = <List<Color>>[
+    [Color(0xFF36D6B5), Color(0xFF0E8F7B)],
+    [Color(0xFF9A9BFF), Color(0xFF5A5AD6)],
+    [Color(0xFFFF93A5), Color(0xFFD64A68)],
+    [Color(0xFFFFCE7C), Color(0xFFD69A3A)],
+    [Color(0xFFC9A2FF), Color(0xFF8A5AD6)],
+    [Color(0xFF7FD4FF), Color(0xFF3A8FC9)],
+    [Color(0xFFFF7FA8), Color(0xFFC94A75)],
+    [Color(0xFFC5F07A), Color(0xFF7FA83A)],
+  ];
+
+  static List<Color> avatar(int index) =>
+      avatarColors[index.clamp(0, avatarColors.length - 1)];
+
+  /// Trip cover gradients. Index 0–7 is stored by the backend.
+  static const coverGradients = <List<Color>>[
+    [Color(0xFF153946), Color(0xFF0A1722)],
+    [Color(0xFF17324F), Color(0xFF0B1424)],
+    [Color(0xFF3A2238), Color(0xFF170F1A)],
+    [Color(0xFF3A2D18), Color(0xFF1A130B)],
+    [Color(0xFF2A2350), Color(0xFF121027)],
+    [Color(0xFF103A2E), Color(0xFF0A1A17)],
+    [Color(0xFF40202B), Color(0xFF1C1016)],
+    [Color(0xFF1E3548), Color(0xFF0F1922)],
+  ];
+
+  static const coverAccents = <Color>[
+    mint,
+    sky,
+    coral,
+    amber,
+    iris,
+    mint,
+    rose,
+    sky,
+  ];
+
+  static List<Color> cover(int index) =>
+      coverGradients[index.clamp(0, coverGradients.length - 1)];
+  static Color coverAccent(int index) =>
+      coverAccents[index.clamp(0, coverAccents.length - 1)];
+}
+
+class AppText {
+  AppText._();
+
+  static const display = TextStyle(
+    fontFamily: 'Sora',
+    fontWeight: FontWeight.w600,
+    letterSpacing: -1.2,
+    color: AppColors.ink,
+  );
+
+  static const number = TextStyle(
+    fontFamily: 'Sora',
+    fontWeight: FontWeight.w600,
+    letterSpacing: -1.0,
+    color: AppColors.ink,
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
+
+  static const label = TextStyle(
+    fontSize: 11,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 1.4,
+    color: AppColors.inkDim,
+  );
+
+  static const body = TextStyle(
+    fontSize: 14.5,
+    height: 1.45,
+    color: AppColors.inkSoft,
+  );
+}
+
+class AppTheme {
+  AppTheme._();
+
+  static ThemeData dark() {
+    const scheme = ColorScheme(
+      brightness: Brightness.dark,
+      primary: AppColors.mint,
+      onPrimary: Color(0xFF04241D),
+      secondary: AppColors.iris,
+      onSecondary: Color(0xFF0D0C2E),
+      surface: AppColors.bgCard,
+      onSurface: AppColors.ink,
+      error: AppColors.coral,
+      onError: Color(0xFF2B060D),
+    );
+
+    final base = ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.dark,
+      colorScheme: scheme,
+      fontFamily: 'Manrope',
+      scaffoldBackgroundColor: AppColors.bg,
+      splashFactory: InkSparkle.splashFactory,
+    );
+
+    return base.copyWith(
+      textTheme: base.textTheme
+          .apply(fontFamily: 'Manrope', bodyColor: AppColors.ink)
+          .copyWith(
+            displayLarge: AppText.display.copyWith(fontSize: 44),
+            displayMedium: AppText.display.copyWith(fontSize: 34),
+            headlineLarge: AppText.display.copyWith(fontSize: 28),
+            headlineMedium: AppText.display.copyWith(fontSize: 24),
+            titleLarge: const TextStyle(
+              fontSize: 19,
+              fontWeight: FontWeight.w700,
+              letterSpacing: -0.3,
+              color: AppColors.ink,
+            ),
+            titleMedium: const TextStyle(
+              fontSize: 15.5,
+              fontWeight: FontWeight.w700,
+              color: AppColors.ink,
+            ),
+            bodyLarge: const TextStyle(
+              fontSize: 15.5,
+              height: 1.45,
+              color: AppColors.inkSoft,
+            ),
+            bodyMedium: const TextStyle(
+              fontSize: 14,
+              height: 1.45,
+              color: AppColors.inkSoft,
+            ),
+            bodySmall: const TextStyle(
+              fontSize: 12.5,
+              height: 1.4,
+              color: AppColors.inkDim,
+            ),
+            labelLarge: const TextStyle(
+              fontSize: 14.5,
+              fontWeight: FontWeight.w700,
+              color: AppColors.ink,
+            ),
+          ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        centerTitle: false,
+        systemOverlayStyle: SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness: Brightness.light,
+          systemNavigationBarColor: Colors.transparent,
+          systemNavigationBarIconBrightness: Brightness.light,
+        ),
+        titleTextStyle: TextStyle(
+          fontFamily: 'Sora',
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
+          color: AppColors.ink,
+        ),
+        iconTheme: IconThemeData(color: AppColors.ink, size: 22),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: const Color(0xFF1A2436),
+        contentTextStyle: const TextStyle(color: AppColors.ink, fontSize: 14),
+        behavior: SnackBarBehavior.floating,
+        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: const Color(0xFF111828),
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        modalBarrierColor: Color(0xB3000000),
+      ),
+      textSelectionTheme: const TextSelectionThemeData(
+        cursorColor: AppColors.mint,
+        selectionColor: Color(0x5544E8C5),
+        selectionHandleColor: AppColors.mint,
+      ),
+      dividerTheme: const DividerThemeData(
+        color: AppColors.divider,
+        thickness: 1,
+        space: 1,
+      ),
+      iconTheme: const IconThemeData(color: AppColors.inkSoft),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: AppColors.mint,
+          foregroundColor: const Color(0xFF04241D),
+          minimumSize: const Size(0, 54),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+          ),
+          textStyle: const TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      ),
+      datePickerTheme: DatePickerThemeData(
+        backgroundColor: const Color(0xFF111828),
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: AppColors.mint,
+      ),
+    );
+  }
+}
+
+class Layout {
+  Layout._();
+
+  static const maxContent = 720.0;
+  static const maxWide = 1060.0;
+
+  static bool isWide(BuildContext context) =>
+      MediaQuery.sizeOf(context).width >= 880;
+
+  static bool isCompact(BuildContext context) =>
+      MediaQuery.sizeOf(context).width < 380;
+
+  static EdgeInsets pagePadding(BuildContext context,
+      {double base = 20, double max = 32}) {
+    return EdgeInsets.symmetric(
+      horizontal: (MediaQuery.sizeOf(context).width * 0.05).clamp(base, max),
+    );
+  }
+}
