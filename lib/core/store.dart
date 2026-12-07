@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -21,6 +22,10 @@ class AppStore extends ChangeNotifier {
   bool booting = true;
   bool loadingHome = false;
 
+  /// True only on the very first launch on a device: no saved session and
+  /// no stored local identity yet. The name gate clears it.
+  bool needsName = false;
+
   bool get isAuthed => api.token != null && user != null;
 
   Future<void> boot() async {
@@ -42,13 +47,18 @@ class AppStore extends ChangeNotifier {
       }
     }
     if (api.token == null) {
-      // No sign-in screen: start the built-in local ledger session. The
-      // backend still authenticates every request; the user just never
-      // sees a login form. Silent if the server is unreachable — the
-      // shell will surface its retry state instead.
-      try {
-        await demoLogin().timeout(const Duration(seconds: 6));
-      } catch (_) {}
+      // No password ever: each phone keeps its own local identity
+      // (generated email + random password, stored on-device). First
+      // launch asks only for a display name; later launches sign
+      // straight back in. Silent if the server is unreachable.
+      final email = _prefs!.getString('localEmail');
+      final pass = _prefs!.getString('localPass');
+      if (email != null && pass != null) {
+        try {
+          await login(email, pass).timeout(const Duration(seconds: 6));
+        } catch (_) {}
+      }
+      if (email == null) needsName = true;
     }
     booting = false;
     notifyListeners();
@@ -69,6 +79,33 @@ class AppStore extends ChangeNotifier {
       'password': password,
     });
     await _adoptSession(data);
+  }
+
+  /// One-tap local identity: the user picks only a display name. We
+  /// generate a unique email + random password, register once, then keep
+  /// the credentials on-device so every later launch is automatic.
+  /// Each person in a shared trip gets their own account this way —
+  /// no passwords to set, share or forget.
+  Future<void> createIdentity(String rawName) async {
+    final name = rawName.trim();
+    if (name.length < 2) {
+      throw ApiException('Tell us your name (2+ characters).');
+    }
+    final slug = name.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '');
+    final base = slug.isEmpty ? 'friend' : slug;
+    final rnd = Random.secure();
+    final suffix = List.generate(6, (_) => rnd.nextInt(10)).join();
+    final email = '$base.$suffix@samatva.app';
+    const alphabet =
+        'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+    final pass =
+        List.generate(18, (_) => alphabet[rnd.nextInt(alphabet.length)])
+            .join();
+    await register(name, email, pass);
+    await _prefs?.setString('localEmail', email);
+    await _prefs?.setString('localPass', pass);
+    needsName = false;
+    notifyListeners();
   }
 
   Future<void> demoLogin() =>

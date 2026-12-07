@@ -173,21 +173,6 @@ class ProfileView extends StatelessWidget {
                             current: store.api.baseUrl,
                           ),
                         ),
-                        const GlassDivider(opacity: 0.05),
-                        _AccountRow(
-                          icon: Icons.alternate_email_rounded,
-                          color: AppColors.iris,
-                          title: 'Email',
-                          value: user?.email ?? '—',
-                          trailing: const Padding(
-                            padding: EdgeInsets.only(right: 4),
-                            child: Icon(
-                              Icons.lock_outline_rounded,
-                              size: 14,
-                              color: AppColors.inkFaint,
-                            ),
-                          ),
-                        ),
                       ],
                     ),
                   ),
@@ -419,7 +404,6 @@ class _AccountRow extends StatelessWidget {
     required this.title,
     required this.value,
     this.onTap,
-    this.trailing,
   });
 
   final IconData icon;
@@ -427,7 +411,6 @@ class _AccountRow extends StatelessWidget {
   final String title;
   final String value;
   final VoidCallback? onTap;
-  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -465,7 +448,6 @@ class _AccountRow extends StatelessWidget {
                 ],
               ),
             ),
-            ?trailing,
             if (onTap != null)
               const Icon(
                 Icons.chevron_right_rounded,

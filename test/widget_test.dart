@@ -6,7 +6,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   setUp(() {
-    SharedPreferences.setMockInitialValues(<String, Object>{});
+    SharedPreferences.setMockInitialValues(<String, Object>{
+      'localEmail': 'aarav@demo.app',
+      'localPass': 'demo1234',
+    });
   });
 
   testWidgets('app boots into the splash stage', (tester) async {
@@ -17,7 +20,7 @@ void main() {
     expect(find.text('Samatva'), findsOneWidget);
   });
 
-  testWidgets('splash gives way to the shell — there is no sign-in screen',
+  testWidgets('splash gives way to the shell — no sign-in screen',
       (tester) async {
     await tester.pumpWidget(const SamatvaApp());
     // Boot runs in the background (local session attempt against the mock

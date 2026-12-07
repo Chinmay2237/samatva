@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import 'core/store.dart';
 import 'core/theme.dart';
+import 'ui/screens/name_gate_screen.dart';
 import 'ui/screens/shell_screen.dart';
 import 'ui/screens/splash_screen.dart';
 
@@ -122,9 +123,13 @@ class _RootGateState extends State<RootGate> {
     if (stillSplashing) {
       stage = 'splash';
       child = const SplashScreen();
+    } else if (store.needsName) {
+      // Very first launch on this device: pick a display name once.
+      stage = 'welcome';
+      child = const NameGateScreen();
     } else {
-      // No auth gate: boot() starts the local session, so the shell is
-      // always the destination after the splash.
+      // Returning device: boot() already restored (or created) the local
+      // session silently, so the shell is always the destination.
       stage = 'shell';
       child = const ShellScreen();
     }

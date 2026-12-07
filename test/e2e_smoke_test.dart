@@ -39,7 +39,11 @@ Future<bool> _backendUp(WidgetTester tester) async {
 }
 
 Future<AppStore> _signedInStore(WidgetTester tester) async {
-  SharedPreferences.setMockInitialValues(<String, Object>{'baseUrl': _api});
+  SharedPreferences.setMockInitialValues(<String, Object>{
+    'baseUrl': _api,
+    'localEmail': 'aarav@demo.app',
+    'localPass': 'demo1234',
+  });
   final store = AppStore();
   store.api.baseUrl = _api;
   await tester.runAsync(() async {
@@ -91,7 +95,11 @@ void main() {
       tester.view.physicalSize = size * 3;
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
-      SharedPreferences.setMockInitialValues(<String, Object>{'baseUrl': _api});
+      SharedPreferences.setMockInitialValues(<String, Object>{
+    'baseUrl': _api,
+    'localEmail': 'aarav@demo.app',
+    'localPass': 'demo1234',
+  });
 
       await tester.pumpWidget(const SamatvaApp());
       // No sign-in step any more: boot() starts the local session on its

@@ -53,7 +53,7 @@ flutter run -d chrome           # web
 Default API addresses: web/desktop `http://localhost:8787` (or
 `127.0.0.1`), Android emulator `http://10.0.2.2:8787`. Override with
 `--dart-define=SAMATVA_API=http://<host>:8787`, or from inside the app via
-the server chip on the sign-in screen (persisted locally).
+**Profile → Server** (persisted locally).
 
 ### 3. Builds
 
@@ -61,6 +61,28 @@ the server chip on the sign-in screen (persisted locally).
 flutter build web --release
 flutter build apk --release     # Android: minSdk 24 (Android 7+), targetSdk 36
 ```
+
+## Sharing with your trip
+
+No accounts to manage: on first launch each phone asks only for a display
+name (no password). The app registers a generated local identity on the
+backend and remembers it on-device, so everyone joins as themselves and
+later launches open straight into the app.
+
+1. Install the APK (or open the web build) on each friend's phone.
+2. Point the app at your backend: **Profile → Server** (or the server chip
+   on the name screen). Same Wi-Fi? Your PC's LAN address
+   (`http://192.168.x.x:8787`) works. Across the internet, expose the
+   backend with a tunnel, e.g.
+   `cloudflared tunnel --url http://localhost:8787`, and share that
+   `https://…trycloudflare.com` address instead. The tunnel/backend must
+   keep running while friends use it.
+3. In an existing circle: **Circle settings → Share** copies a ready-made
+   invite (code + server address + steps). Friends enter their name once,
+   then **Circles → Join with code**.
+
+The owner's own phone can be baked with the LAN address at build time:
+`flutter build apk --release --dart-define=SAMATVA_API=http://192.168.x.x:8787`.
 
 ## Tests
 

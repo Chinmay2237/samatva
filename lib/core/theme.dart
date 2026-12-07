@@ -1,48 +1,48 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Samatva's design tokens.
+/// Samatva's design tokens — the VS Code Dark+ palette.
 ///
-/// Deliberately minimal: a near-black neutral canvas, a single mint accent,
-/// and a ramp of grays. Legacy accent names ([iris], [coral], ...) now map
-/// to neutral tones so older call sites stay calm by default.
+/// Editor surfaces (#1E1E1E / #252526), #3C3C3C borders, #D4D4D4 text and
+/// the signature #007ACC blue accent, with Dark+ syntax hues (green
+/// #4EC9B0, red #F44747, keyword blue #569CD6…) used sparingly.
 class AppColors {
   AppColors._();
 
-  static const bg = Color(0xFF070808);
-  static const bgLift = Color(0xFF0D1012);
-  static const bgCard = Color(0xFF14171A);
+  static const bg = Color(0xFF1E1E1E);
+  static const bgLift = Color(0xFF252526);
+  static const bgCard = Color(0xFF252526);
 
-  static const ink = Color(0xFFF4F6F8);
-  static const inkSoft = Color(0xFFC3CAD2);
-  static const inkDim = Color(0xFF8B94A0);
-  static const inkFaint = Color(0xFF5B636E);
+  static const ink = Color(0xFFD4D4D4);
+  static const inkSoft = Color(0xFFB8BDC4);
+  static const inkDim = Color(0xFF8E939C);
+  static const inkFaint = Color(0xFF5F646B);
 
-  /// The one accent.
-  static const mint = Color(0xFF35D6B0);
-  static const mintDeep = Color(0xFF0E9E7E);
-  static const iris = Color(0xFF8B99AD);
-  static const irisDeep = Color(0xFF626F84);
-  static const coral = Color(0xFFE9EBEE);
-  static const coralDeep = Color(0xFFC6CBD2);
-  static const amber = Color(0xFFB7BFC9);
-  static const sky = Color(0xFF7E8CA0);
-  static const violet = Color(0xFF97A3B5);
-  static const rose = Color(0xFFA3AEBD);
-  static const lime = Color(0xFF6E7B8C);
+  /// Primary accent — VS Code blue.
+  static const mint = Color(0xFF0098FF);
+  static const mintDeep = Color(0xFF007ACC);
+  static const iris = Color(0xFF569CD6);
+  static const irisDeep = Color(0xFF2F6F9F);
+  static const coral = Color(0xFFF44747);
+  static const coralDeep = Color(0xFFD13438);
+  static const amber = Color(0xFFD7BA7D);
+  static const sky = Color(0xFF4EC9B0);
+  static const violet = Color(0xFFC586C0);
+  static const rose = Color(0xFFCE9178);
+  static const lime = Color(0xFFB5CEA8);
 
-  static const positive = mint;
-  static const negative = coral;
+  static const positive = Color(0xFF4EC9B0);
+  static const negative = Color(0xFFF44747);
 
-  static const glassBorder = Color(0x1FFFFFFF);
-  static const glassTop = Color(0x1AFFFFFF);
-  static const glassBottom = Color(0x0AFFFFFF);
-  static const divider = Color(0x14FFFFFF);
+  static const glassBorder = Color(0xFF3C3C3C);
+  static const glassTop = Color(0x14FFFFFF);
+  static const glassBottom = Color(0x08FFFFFF);
+  static const divider = Color(0xFF2E2E2E);
 
   static const brandGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [mint, Color(0xFF2BB894), mintDeep],
+    colors: [mint, mintDeep],
   );
 
   static const warmGradient = LinearGradient(
@@ -54,59 +54,58 @@ class AppColors {
   static const deepGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF0C0F11), Color(0xFF070808)],
+    colors: [Color(0xFF252526), Color(0xFF1E1E1E)],
   );
 
-  /// Muted tonal pairs for avatars — same-family neutrals, low saturation.
+  /// Muted Dark+ syntax pairs for avatars.
   static const avatarColors = <List<Color>>[
-    [Color(0xFF2FBFA0), Color(0xFF14705C)],
-    [Color(0xFF93A5BC), Color(0xFF54657C)],
-    [Color(0xFFB8AB9C), Color(0xFF6E6355)],
-    [Color(0xFF7E93AC), Color(0xFF44586E)],
-    [Color(0xFF9DB29A), Color(0xFF5C715A)],
-    [Color(0xFFB09BA8), Color(0xFF6E5A66)],
-    [Color(0xFF6FA8A0), Color(0xFF38655E)],
-    [Color(0xFFA8A29E), Color(0xFF625E59)],
+    [Color(0xFF0098FF), Color(0xFF005A9E)],
+    [Color(0xFF4EC9B0), Color(0xFF1F7A68)],
+    [Color(0xFF569CD6), Color(0xFF2F6F9F)],
+    [Color(0xFFCE9178), Color(0xFF9A5F45)],
+    [Color(0xFFB5CEA8), Color(0xFF6E8A5F)],
+    [Color(0xFFC586C0), Color(0xFF8A4F86)],
+    [Color(0xFF858585), Color(0xFF4A4A4A)],
+    [Color(0xFFD7BA7D), Color(0xFF9A7F3F)],
   ];
 
   static List<Color> avatar(int index) =>
       avatarColors[index.clamp(0, avatarColors.length - 1)];
 
-  /// Trip cover gradients: near-black neutrals with a whisper of hue.
+  /// Trip cover gradients: VS Code panel shades with a whisper of hue.
   /// Index 0–7 is stored by the backend.
   static const coverGradients = <List<Color>>[
-    [Color(0xFF122019), Color(0xFF0A120E)],
-    [Color(0xFF14181F), Color(0xFF0B0E13)],
-    [Color(0xFF1C1A17), Color(0xFF100E0C)],
-    [Color(0xFF10161C), Color(0xFF090D11)],
-    [Color(0xFF171A1E), Color(0xFF0C0E11)],
-    [Color(0xFF0E1A18), Color(0xFF080E0D)],
-    [Color(0xFF1A171B), Color(0xFF0F0D10)],
-    [Color(0xFF121820), Color(0xFF0A0F14)],
+    [Color(0xFF1B2A3A), Color(0xFF141C24)],
+    [Color(0xFF14202B), Color(0xFF0F171D)],
+    [Color(0xFF252526), Color(0xFF1B1B1C)],
+    [Color(0xFF1E2420), Color(0xFF141815)],
+    [Color(0xFF2A2118), Color(0xFF1B1610)],
+    [Color(0xFF1A1E2A), Color(0xFF12141C)],
+    [Color(0xFF23201F), Color(0xFF171515)],
+    [Color(0xFF18242E), Color(0xFF10181F)],
   ];
 
-  /// One accent for every cover — mint.
   static const coverAccents = <Color>[
     mint,
+    sky,
+    rose,
+    amber,
+    iris,
     mint,
-    mint,
-    mint,
-    mint,
-    mint,
-    mint,
-    mint,
+    violet,
+    sky,
   ];
 
-  /// Monochrome ramp for charts: one mint step, then neutral grays.
+  /// Chart ramp in Dark+ tones: accent blue, editor text, grays, syntax hues.
   static const chartRamp = <Color>[
     mint,
-    Color(0xFFE3E8EF),
-    Color(0xFFB4C0CF),
-    Color(0xFF8494AA),
-    Color(0xFF5F6E84),
-    Color(0xFF42506A),
-    Color(0xFF2C3849),
-    Color(0xFF1D2735),
+    Color(0xFFD4D4D4),
+    Color(0xFF858585),
+    Color(0xFF569CD6),
+    Color(0xFF4EC9B0),
+    Color(0xFF6B6B6B),
+    Color(0xFF3C3C3C),
+    Color(0xFF2D2D2D),
   ];
 
   static List<Color> cover(int index) =>

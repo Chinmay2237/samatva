@@ -214,12 +214,32 @@ class _GroupSettingsBodyState extends State<_GroupSettingsBody> {
                   label: 'Invite code copied',
                 ),
               ),
+              const SizedBox(width: 8),
+              GlassIconButton(
+                icon: Icons.share_rounded,
+                size: 38,
+                iconSize: 17,
+                onTap: () {
+                  final base = AppScope.read(context).api.baseUrl;
+                  copyToClipboard(
+                    context,
+                    'Join my Samatva circle "${group.name}"!\n'
+                    'Invite code: ${group.inviteCode}\n\n'
+                    '1. Install Samatva\n'
+                    '2. Profile → Server, set: $base\n'
+                    '3. Circles → Join with code, enter '
+                    '${group.inviteCode}',
+                    label: 'Invite message copied',
+                  );
+                },
+              ),
             ],
           ),
         ),
         const SizedBox(height: 8),
         Text(
-          'Share this code. Friends tap “Join with code” and land in the same ledger.',
+          'Share the code — the share button copies a ready-made invite '
+          'with steps and the server address.',
           style: TextStyle(
             fontSize: 10.5,
             height: 1.5,
