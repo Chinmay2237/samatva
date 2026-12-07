@@ -41,22 +41,11 @@ class Avatar extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: colors,
-          ),
+          color: colors.last,
           border: Border.all(
-            color: Colors.white.withValues(alpha: 0.20),
+            color: Colors.white.withValues(alpha: 0.14),
             width: 1,
           ),
-          boxShadow: [
-            BoxShadow(
-              color: colors.first.withValues(alpha: 0.22),
-              blurRadius: size * 0.4,
-              offset: Offset(0, size * 0.12),
-            ),
-          ],
         ),
         alignment: Alignment.center,
         child: Text(
@@ -66,10 +55,7 @@ class Avatar extends StatelessWidget {
             fontSize: size * 0.34,
             fontWeight: FontWeight.w600,
             letterSpacing: -0.4,
-            color: Colors.white.withValues(alpha: 0.96),
-            shadows: const [
-              Shadow(color: Color(0x33000000), blurRadius: 4),
-            ],
+            color: Colors.white.withValues(alpha: 0.95),
           ),
         ),
       ),

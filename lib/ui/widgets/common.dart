@@ -80,13 +80,12 @@ Future<T?> showGlassSheet<T>({
             ),
             child: Glass(
               radius: 30,
-              blur: 28,
-              borderColor: Colors.white.withValues(alpha: 0.13),
+              borderColor: AppColors.glassBorder,
               shadows: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.5),
-                  blurRadius: 60,
-                  offset: const Offset(0, 20),
+                  color: Colors.black.withValues(alpha: 0.35),
+                  blurRadius: 24,
+                  offset: const Offset(0, 8),
                 ),
               ],
               child: SafeArea(
@@ -404,14 +403,9 @@ class EmptyState extends StatelessWidget {
             height: 82,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              gradient: RadialGradient(
-                colors: [
-                  AppColors.mint.withValues(alpha: 0.18),
-                  AppColors.iris.withValues(alpha: 0.05),
-                ],
-              ),
+              color: AppColors.bgLift,
               border: Border.all(
-                color: Colors.white.withValues(alpha: 0.08),
+                color: AppColors.glassBorder,
               ),
             ),
             child: Icon(icon, size: 32, color: AppColors.mint),

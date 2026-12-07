@@ -14,61 +14,12 @@ class SamatvaMark extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(size * 0.31),
-        gradient: AppColors.brandGradient,
-        boxShadow: glow
-            ? [
-                BoxShadow(
-                  color: AppColors.mint.withValues(alpha: 0.30),
-                  blurRadius: size * 0.55,
-                  offset: Offset(0, size * 0.20),
-                ),
-                BoxShadow(
-                  color: AppColors.iris.withValues(alpha: 0.22),
-                  blurRadius: size * 0.7,
-                  offset: Offset(0, size * 0.05),
-                ),
-              ]
-            : null,
+        borderRadius: BorderRadius.circular(size * 0.20),
+        color: AppColors.mintDeep,
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(size * 0.31),
-        child: Stack(
-          children: [
-            Positioned(
-              left: -size * 0.2,
-              top: -size * 0.28,
-              child: Container(
-                width: size * 0.85,
-                height: size * 0.85,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      Colors.white.withValues(alpha: 0.42),
-                      Colors.white.withValues(alpha: 0),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            CustomPaint(
-              size: Size.square(size),
-              painter: _MarkPainter(),
-            ),
-            Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(size * 0.31),
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.22),
-                    width: 1,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
+      child: CustomPaint(
+        size: Size.square(size),
+        painter: _MarkPainter(),
       ),
     );
   }

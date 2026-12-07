@@ -201,13 +201,6 @@ class _NewGroupScreenState extends State<NewGroupScreen> {
                                 border: Border.all(
                                   color: accent.withValues(alpha: 0.22),
                                 ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: accent.withValues(alpha: 0.16),
-                                    blurRadius: 40,
-                                    offset: const Offset(0, 18),
-                                  ),
-                                ],
                               ),
                               child: Row(
                                 children: [

@@ -46,7 +46,9 @@ class ProfileView extends StatelessWidget {
     final user = store.user;
     final home = store.home;
     final pad = Layout.pagePadding(context);
-    final isDemo = user?.email.toLowerCase() == 'aarav@demo.app';
+    final rawEmail = user?.email ?? '';
+    final emailLabel =
+        rawEmail.endsWith('@samatva.app') ? 'Local profile' : rawEmail;
 
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(
@@ -75,7 +77,7 @@ class ProfileView extends StatelessWidget {
                       ),
                       SizedBox(height: 3),
                       Text(
-                        'Your corner',
+                        'Profile',
                         style: TextStyle(
                           fontFamily: 'Sora',
                           fontSize: 25,
@@ -92,7 +94,7 @@ class ProfileView extends StatelessWidget {
                   delay: const Duration(milliseconds: 60),
                   child: _ProfileHero(
                     name: user?.name ?? 'You',
-                    email: user?.email ?? '',
+                    email: emailLabel,
                     avatarColor: user?.avatarColor ?? 0,
                     onAvatar: () => _editAvatar(context),
                     onEdit: () => _editName(context),
@@ -177,18 +179,6 @@ class ProfileView extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (isDemo) ...[
-                  const SizedBox(height: 12),
-                  const Reveal(
-                    delay: Duration(milliseconds: 220),
-                    child: InfoBanner(
-                      icon: Icons.local_fire_department_rounded,
-                      color: AppColors.amber,
-                      text:
-                          'You are exploring the seeded demo. Feel free to add expenses and settle up — it is your own copy of the data.',
-                    ),
-                  ),
-                ],
                 const SectionTitle(
                   title: 'About',
                   padding: EdgeInsets.fromLTRB(0, 26, 0, 10),
@@ -236,29 +226,7 @@ class ProfileView extends StatelessWidget {
                             color: AppColors.inkDim,
                           ),
                         ),
-                        const SizedBox(height: 12),
-                        Wrap(
-                          spacing: 6,
-                          runSpacing: 6,
-                          children: const [
-                            PillTag(
-                              label: 'EQUAL SPLITS',
-                              color: AppColors.mint,
-                            ),
-                            PillTag(
-                              label: 'EXACT',
-                              color: AppColors.iris,
-                            ),
-                            PillTag(
-                              label: 'PERCENT',
-                              color: AppColors.amber,
-                            ),
-                            PillTag(
-                              label: 'SHARES',
-                              color: AppColors.coral,
-                            ),
-                          ],
-                        ),
+                        const SizedBox(height: 4),
                       ],
                     ),
                   ),
@@ -369,24 +337,6 @@ class _ProfileHero extends StatelessWidget {
                     fontSize: 11.5,
                     color: AppColors.inkDim,
                   ),
-                ),
-                const SizedBox(height: 9),
-                Row(
-                  children: [
-                    const PillTag(
-                      label: 'SIGNED IN',
-                      color: AppColors.mint,
-                      icon: Icons.verified_rounded,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      'Tap the avatar to recolour',
-                      style: TextStyle(
-                        fontSize: 9.5,
-                        color: AppColors.inkFaint.withValues(alpha: 0.9),
-                      ),
-                    ),
-                  ],
                 ),
               ],
             ),

@@ -1,11 +1,11 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 import '../../core/theme.dart';
 
-/// Frosted glass surface. Set [blur] to 0 for list rows where a real
-/// backdrop blur would be too expensive on low-end phones.
+/// Flat bordered panel in the VS Code style: solid #252526 fill, a 1px
+/// #3C3C3C border, small radius, no blur, no shadow. The [blur] and
+/// [radius] parameters are kept for call-site compatibility — radius is
+/// clamped to 10 to keep corners tight and utilitarian.
 class Glass extends StatelessWidget {
   const Glass({
     super.key,
@@ -36,60 +36,45 @@ class Glass extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fill = gradient ??
-        LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: tint == null
-              ? const [AppColors.glassTop, AppColors.glassBottom]
-              : [
-                  tint!.withValues(alpha: 0.20),
-                  tint!.withValues(alpha: 0.05),
-                ],
-        );
-
+    final effectiveRadius = radius.clamp(0.0, 10.0);
     final decoration = BoxDecoration(
-      gradient: fill,
-      borderRadius: BorderRadius.circular(radius),
+      color: gradient == null && tint == null ? AppColors.bgLift : null,
+      gradient: gradient ??
+          (tint == null
+              ? null
+              : LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    tint!.withValues(alpha: 0.20),
+                    tint!.withValues(alpha: 0.07),
+                  ],
+                )),
+      borderRadius: BorderRadius.circular(effectiveRadius),
       border: Border.all(
-        color: borderColor ?? Colors.white.withValues(alpha: 0.10),
+        color: borderColor ?? AppColors.glassBorder,
         width: borderWidth,
       ),
-      boxShadow: shadows ??
-          [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.28),
-              blurRadius: 32,
-              offset: const Offset(0, 16),
-            ),
-          ],
+      boxShadow: shadows,
     );
-
-    Widget surface = Container(
-      decoration: decoration,
-      padding: padding,
-      child: child,
-    );
-
-    if (blur > 0) {
-      surface = BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-        child: surface,
-      );
-    }
 
     return Container(
       margin: margin,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(radius),
+        borderRadius: BorderRadius.circular(effectiveRadius),
         clipBehavior: clipBehavior,
-        child: surface,
+        child: Container(
+          decoration: decoration,
+          padding: padding,
+          child: child,
+        ),
       ),
     );
   }
 }
 
-/// A top-lit glass highlight, handy for hero cards.
+/// Formerly a glowing hero card; now simply a flat panel (kept as a
+/// pass-through so existing call sites stay unchanged).
 class GlassSheen extends StatelessWidget {
   const GlassSheen({
     super.key,
@@ -108,45 +93,8 @@ class GlassSheen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Glass(
       radius: radius,
-      blur: 18,
-      borderColor: accent.withValues(alpha: 0.18),
       padding: EdgeInsets.zero,
-      shadows: [
-        BoxShadow(
-          color: accent.withValues(alpha: 0.10),
-          blurRadius: 46,
-          offset: const Offset(0, 22),
-        ),
-        BoxShadow(
-          color: Colors.black.withValues(alpha: 0.35),
-          blurRadius: 24,
-          offset: const Offset(0, 12),
-        ),
-      ],
-      child: Stack(
-        children: [
-          Positioned(
-            top: -40,
-            right: -30,
-            child: IgnorePointer(
-              child: Container(
-                width: 180,
-                height: 180,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      accent.withValues(alpha: 0.28),
-                      accent.withValues(alpha: 0),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Padding(padding: padding, child: child),
-        ],
-      ),
+      child: Padding(padding: padding, child: child),
     );
   }
 }

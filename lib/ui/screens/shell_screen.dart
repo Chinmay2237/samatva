@@ -130,13 +130,12 @@ class _GlassNav extends StatelessWidget {
           children: [
             Glass(
               radius: 26,
-              blur: 26,
-              borderColor: Colors.white.withValues(alpha: 0.11),
+              borderColor: AppColors.glassBorder,
               shadows: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.45),
-                  blurRadius: 40,
-                  offset: const Offset(0, 14),
+                  color: Colors.black.withValues(alpha: 0.3),
+                  blurRadius: 16,
+                  offset: const Offset(0, 6),
                 ),
               ],
               child: SizedBox(

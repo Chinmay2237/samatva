@@ -42,15 +42,6 @@ class GroupCover extends StatelessWidget {
           colors: colors,
         ),
         border: Border.all(color: accent.withValues(alpha: 0.22)),
-        boxShadow: glow
-            ? [
-                BoxShadow(
-                  color: accent.withValues(alpha: 0.16),
-                  blurRadius: size * 0.42,
-                  offset: Offset(0, size * 0.14),
-                ),
-              ]
-            : null,
       ),
       alignment: Alignment.center,
       child: Text(
@@ -132,35 +123,15 @@ class GroupCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = AppColors.coverAccent(group.cover);
     return ScaleTap(
       onTap: onTap,
       child: Glass(
         radius: 22,
         blur: 0,
         padding: EdgeInsets.zero,
-        borderColor: accent.withValues(alpha: 0.13),
+        borderColor: AppColors.glassBorder,
         child: Stack(
           children: [
-            Positioned(
-              left: -40,
-              top: -50,
-              child: IgnorePointer(
-                child: Container(
-                  width: 150,
-                  height: 150,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: RadialGradient(
-                      colors: [
-                        accent.withValues(alpha: 0.16),
-                        accent.withValues(alpha: 0),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(14, 14, 12, 13),
               child: Column(

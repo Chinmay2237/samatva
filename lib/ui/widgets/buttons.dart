@@ -31,7 +31,7 @@ class PrimaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onPressed != null && !loading;
-    final fg = foreground ?? const Color(0xFF04241D);
+    final fg = foreground ?? const Color(0xFFFFFFFF);
     final content = AnimatedOpacity(
       duration: const Duration(milliseconds: 180),
       opacity: enabled || loading ? 1 : 0.55,
@@ -39,43 +39,14 @@ class PrimaryButton extends StatelessWidget {
         height: height,
         padding: const EdgeInsets.symmetric(horizontal: 22),
         decoration: BoxDecoration(
-          gradient: gradient ?? AppColors.brandGradient,
-          borderRadius: BorderRadius.circular(18),
-          boxShadow: enabled
-              ? [
-                  BoxShadow(
-                    color: AppColors.mint.withValues(alpha: 0.26),
-                    blurRadius: 28,
-                    offset: const Offset(0, 12),
-                  ),
-                  BoxShadow(
-                    color: AppColors.iris.withValues(alpha: 0.16),
-                    blurRadius: 34,
-                    offset: const Offset(0, 2),
-                  ),
-                ]
-              : null,
+          color: gradient == null ? AppColors.mintDeep : null,
+          gradient: gradient,
+          borderRadius: BorderRadius.circular(6),
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(6),
           child: Stack(
             children: [
-              Positioned(
-                left: -30,
-                top: -40,
-                child: Container(
-                  width: 150,
-                  height: 100,
-                  decoration: BoxDecoration(
-                    gradient: RadialGradient(
-                      colors: [
-                        Colors.white.withValues(alpha: 0.35),
-                        Colors.white.withValues(alpha: 0),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
               Center(
                 child: loading
                     ? SizedBox(
@@ -153,9 +124,8 @@ class SecondaryButton extends StatelessWidget {
     final button = ScaleTap(
       onTap: onPressed,
       child: Glass(
-        radius: 17,
-        blur: 10,
-        borderColor: Colors.white.withValues(alpha: 0.12),
+        radius: 6,
+        borderColor: AppColors.glassBorder,
         child: Container(
           height: height,
           padding: const EdgeInsets.symmetric(horizontal: 18),
@@ -262,53 +232,19 @@ class GradientCircleButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ScaleTap(
       onTap: onTap,
-      scale: 0.92,
+      scale: 0.94,
       child: Container(
         width: size,
         height: size,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           shape: BoxShape.circle,
-          gradient: AppColors.brandGradient,
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.mint.withValues(alpha: 0.32),
-              blurRadius: 22,
-              offset: const Offset(0, 8),
-            ),
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.3),
-              blurRadius: 14,
-              offset: const Offset(0, 4),
-            ),
-          ],
+          color: AppColors.mintDeep,
         ),
-        child: ClipOval(
-          child: Stack(
-            children: [
-              Positioned(
-                left: -10,
-                top: -14,
-                child: Container(
-                  width: 50,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    gradient: RadialGradient(
-                      colors: [
-                        Colors.white.withValues(alpha: 0.4),
-                        Colors.white.withValues(alpha: 0),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              Center(
-                child: Icon(
-                  icon,
-                  size: iconSize,
-                  color: const Color(0xFF04241D),
-                ),
-              ),
-            ],
+        child: Center(
+          child: Icon(
+            icon,
+            size: iconSize,
+            color: Colors.white,
           ),
         ),
       ),
@@ -375,10 +311,9 @@ class SegmentedGlass<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Glass(
-      radius: height / 2,
-      blur: 10,
+      radius: 6,
       padding: const EdgeInsets.all(4),
-      borderColor: Colors.white.withValues(alpha: 0.09),
+      borderColor: AppColors.glassBorder,
       child: Row(
         children: [
           for (final option in options)
@@ -392,19 +327,9 @@ class SegmentedGlass<T> extends StatelessWidget {
                   height: height - 8,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular((height - 8) / 2),
-                    gradient: option.value == selected
-                        ? LinearGradient(
-                            colors: [
-                              Colors.white.withValues(alpha: 0.16),
-                              Colors.white.withValues(alpha: 0.07),
-                            ],
-                          )
-                        : null,
-                    border: option.value == selected
-                        ? Border.all(
-                            color: Colors.white.withValues(alpha: 0.12),
-                          )
+                    borderRadius: BorderRadius.circular(4),
+                    color: option.value == selected
+                        ? AppColors.mintDeep
                         : null,
                   ),
                   child: Row(
