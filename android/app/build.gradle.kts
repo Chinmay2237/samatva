@@ -32,9 +32,20 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // TODO: Replace with a real release signing config before Play Store upload.
+            // Debug signing keeps `flutter run --release` working out of the box.
             signingConfig = signingConfigs.getByName("debug")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
+        }
+        debug {
+            // Keep debug builds fast.
+            isMinifyEnabled = false
+            isShrinkResources = false
         }
     }
 }

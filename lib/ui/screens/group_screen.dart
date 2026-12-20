@@ -537,14 +537,14 @@ class _HeroBalance extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF04241D),
+                        color: Color(0xFFFFFFFF),
                       ),
                     ),
                     SizedBox(width: 3),
                     Icon(
                       Icons.arrow_forward_rounded,
                       size: 13,
-                      color: Color(0xFF04241D),
+                      color: Color(0xFFFFFFFF),
                     ),
                   ],
                 ),

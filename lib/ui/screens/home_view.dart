@@ -7,6 +7,7 @@ import '../../core/models.dart';
 import '../../core/store.dart';
 import '../../core/theme.dart';
 import '../nav.dart';
+import '../sheets/server_sheet.dart';
 import '../widgets/avatar.dart';
 import '../widgets/buttons.dart';
 import '../widgets/cards.dart';
@@ -109,6 +110,12 @@ class _HomePlaceholder extends StatelessWidget {
                 }
               }),
             ),
+          ),
+          const SizedBox(height: 10),
+          TextButton.icon(
+            onPressed: () => showServerSheet(context),
+            icon: const Icon(Icons.tune_rounded, size: 16),
+            label: const Text('Server settings'),
           ),
         ],
       ),

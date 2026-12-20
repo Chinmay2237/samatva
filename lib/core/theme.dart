@@ -153,13 +153,16 @@ class AppTheme {
     const scheme = ColorScheme(
       brightness: Brightness.dark,
       primary: AppColors.mint,
-      onPrimary: Color(0xFF04241D),
+      onPrimary: Color(0xFFFFFFFF),
       secondary: AppColors.iris,
-      onSecondary: Color(0xFF0D0C2E),
+      onSecondary: Color(0xFFFFFFFF),
       surface: AppColors.bgCard,
       onSurface: AppColors.ink,
       error: AppColors.coral,
-      onError: Color(0xFF2B060D),
+      onError: Color(0xFFFFFFFF),
+      outline: AppColors.glassBorder,
+      outlineVariant: AppColors.divider,
+      surfaceContainerHighest: AppColors.bgLift,
     );
 
     final base = ThemeData(
@@ -231,16 +234,22 @@ class AppTheme {
         iconTheme: IconThemeData(color: AppColors.ink, size: 22),
       ),
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: const Color(0xFF1A2436),
+        backgroundColor: const Color(0xFF252526),
         contentTextStyle: const TextStyle(color: AppColors.ink, fontSize: 14),
         behavior: SnackBarBehavior.floating,
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+          side: const BorderSide(color: AppColors.glassBorder),
+        ),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: const Color(0xFF111828),
+        backgroundColor: const Color(0xFF252526),
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: AppColors.glassBorder),
+        ),
       ),
       bottomSheetTheme: const BottomSheetThemeData(
         backgroundColor: Colors.transparent,
@@ -249,7 +258,7 @@ class AppTheme {
       ),
       textSelectionTheme: const TextSelectionThemeData(
         cursorColor: AppColors.mint,
-        selectionColor: Color(0x5544E8C5),
+        selectionColor: Color(0x66264F78),
         selectionHandleColor: AppColors.mint,
       ),
       dividerTheme: const DividerThemeData(
@@ -261,21 +270,30 @@ class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: AppColors.mint,
-          foregroundColor: const Color(0xFF04241D),
-          minimumSize: const Size(0, 54),
+          foregroundColor: const Color(0xFFFFFFFF),
+          minimumSize: const Size(0, 52),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(10),
           ),
           textStyle: const TextStyle(
             fontSize: 15,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
           ),
         ),
       ),
       datePickerTheme: DatePickerThemeData(
-        backgroundColor: const Color(0xFF111828),
+        backgroundColor: const Color(0xFF252526),
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: AppColors.glassBorder),
+        ),
+        headerForegroundColor: AppColors.ink,
+        dayForegroundColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return Colors.white;
+          if (states.contains(WidgetState.disabled)) return AppColors.inkFaint;
+          return AppColors.ink;
+        }),
       ),
       progressIndicatorTheme: const ProgressIndicatorThemeData(
         color: AppColors.mint,

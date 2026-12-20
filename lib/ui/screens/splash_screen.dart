@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme.dart';
 import '../widgets/aurora_background.dart';
 import '../widgets/logo.dart';
 import '../widgets/motion.dart';
@@ -13,7 +14,7 @@ class SplashScreen extends StatelessWidget {
     final markSize = width.clamp(320, 640) * 0.155;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF04070C),
+      backgroundColor: AppColors.bg,
       body: AuroraBackground(
         child: Stack(
           children: [
@@ -58,7 +59,7 @@ class SplashScreen extends StatelessWidget {
                     fontSize: 9.5,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 2.6,
-                    color: Color(0x665E6B80),
+                    color: AppColors.inkFaint,
                   ),
                 ),
               ),
@@ -99,7 +100,7 @@ class _BootLineState extends State<_BootLine>
         width: 84,
         height: 3,
         decoration: BoxDecoration(
-          color: const Color(0x3344E8C5),
+          color: AppColors.mint.withValues(alpha: 0.25),
           borderRadius: BorderRadius.circular(3),
         ),
       );
@@ -114,7 +115,7 @@ class _BootLineState extends State<_BootLine>
           builder: (context, _) {
             return Stack(
               children: [
-                Container(color: const Color(0x1AFFFFFF)),
+                Container(color: AppColors.glassBorder),
                 Align(
                   alignment: Alignment(
                     -1 + _controller.value * 2,
@@ -124,11 +125,11 @@ class _BootLineState extends State<_BootLine>
                     widthFactor: 0.42,
                     child: Container(
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
+                        gradient: LinearGradient(
                           colors: [
-                            Color(0x0044E8C5),
-                            Color(0xFF44E8C5),
-                            Color(0x0044E8C5),
+                            AppColors.mint.withValues(alpha: 0.0),
+                            AppColors.mint,
+                            AppColors.mint.withValues(alpha: 0.0),
                           ],
                         ),
                         borderRadius: BorderRadius.circular(3),

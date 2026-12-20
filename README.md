@@ -3,8 +3,8 @@
 **Shared money, in balance.**
 
 Samatva is a trip / flat expense-splitting app (Splitwise-style) with a real
-backend, a premium dark glassmorphic Flutter UI, and adaptive layouts that
-fit everything from small phones to large tablets.
+backend, a polished Flutter mobile UI themed on the **VS Code Dark+** palette,
+and adaptive layouts that fit everything from small phones to large tablets.
 
 - **Circles** (groups/trips) with invite codes, budgets and currencies
 - **Expenses** with four split modes: equal, exact amounts, percentages, shares
@@ -55,12 +55,17 @@ Default API addresses: web/desktop `http://localhost:8787` (or
 `--dart-define=SAMATVA_API=http://<host>:8787`, or from inside the app via
 **Profile → Server** (persisted locally).
 
-### 3. Builds
+### 3. Production builds
 
 ```sh
 flutter build web --release
-flutter build apk --release     # Android: minSdk 24 (Android 7+), targetSdk 36
+flutter build apk --release --split-per-abi   # smaller per-device APKs (recommended)
+flutter build appbundle --release             # Play Store upload
 ```
+
+Android release builds enable R8 code shrinking and resource shrinking
+(`minifyEnabled` + `shrinkResources`) for smaller app size. The app targets
+`minSdk 24` (Android 7+) and uses the Flutter-configured `targetSdk`.
 
 ## Sharing with your trip
 
@@ -117,8 +122,8 @@ so layout regressions fail loudly.
 lib/
   core/     theme, models, api client, store (ChangeNotifier), format, categories
   ui/
-    screens/  splash, auth, shell (home/circles/activity/you), group, composer,
-              settle, new/join circle, search
+    screens/  splash, name gate (first launch), shell (home/circles/activity/you),
+              group, add expense, settle, new/join circle, search
     sheets/   server URL, expense detail, circle settings
     widgets/  aurora backdrop, glass, motion, logo, avatars, buttons, fields,
               charts (donut, bars, rings), shared cards

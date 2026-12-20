@@ -117,7 +117,7 @@ class AvatarStack extends StatelessWidget {
                 height: size,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1A2436),
+                  color: const Color(0xFF252526),
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: ringColor,

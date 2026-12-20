@@ -248,7 +248,7 @@ Future<bool> showGlassConfirm({
                             )
                           : null,
                       foreground:
-                          destructive ? const Color(0xFF2B060D) : null,
+                          destructive ? const Color(0xFFFFFFFF) : null,
                       onPressed: () => Navigator.of(dialogContext).pop(true),
                     ),
                   ),
