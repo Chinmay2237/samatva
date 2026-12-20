@@ -3,14 +3,15 @@ import 'package:flutter/material.dart';
 import '../../core/theme.dart';
 
 class SamatvaMark extends StatelessWidget {
-  const SamatvaMark({super.key, this.size = 44, this.glow = true});
+  const SamatvaMark({super.key, this.size = 44, this.glow = true, this.heroTag});
 
   final double size;
   final bool glow;
+  final Object? heroTag;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final mark = Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
@@ -21,6 +22,11 @@ class SamatvaMark extends StatelessWidget {
         size: Size.square(size),
         painter: _MarkPainter(),
       ),
+    );
+    if (heroTag == null) return mark;
+    return Hero(
+      tag: heroTag!,
+      child: Material(type: MaterialType.transparency, child: mark),
     );
   }
 }

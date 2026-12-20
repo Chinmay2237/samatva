@@ -19,6 +19,7 @@ class GroupCover extends StatelessWidget {
     this.size = 52,
     this.radiusFactor = 0.32,
     this.glow = true,
+    this.heroTag,
   });
 
   final String emoji;
@@ -26,12 +27,13 @@ class GroupCover extends StatelessWidget {
   final double size;
   final double radiusFactor;
   final bool glow;
+  final Object? heroTag;
 
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.cover(cover);
     final accent = AppColors.coverAccent(cover);
-    return Container(
+    final tile = Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
@@ -48,6 +50,17 @@ class GroupCover extends StatelessWidget {
         emoji,
         style: TextStyle(fontSize: size * 0.44, height: 1),
       ),
+    );
+    if (heroTag == null) return tile;
+    return Hero(
+      tag: heroTag!,
+      flightShuttleBuilder: (context, animation, direction, from, to) {
+        return ScaleTransition(
+          scale: CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+          child: to.widget,
+        );
+      },
+      child: Material(type: MaterialType.transparency, child: tile),
     );
   }
 }
@@ -143,6 +156,7 @@ class GroupCard extends StatelessWidget {
                         cover: group.cover,
                         size: 50,
                         glow: false,
+                        heroTag: 'group-cover-${group.id}',
                       ),
                       const SizedBox(width: 13),
                       Expanded(

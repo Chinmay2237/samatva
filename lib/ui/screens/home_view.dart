@@ -162,39 +162,99 @@ class _HomeContent extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         Reveal(
+          delay: const Duration(milliseconds: 100),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final compact = constraints.maxWidth < 360;
+              final actions = [
+                _QuickAction(
+                  icon: Icons.add_circle_outline_rounded,
+                  label: 'New circle',
+                  color: AppColors.mint,
+                  onTap: () => startNewGroup(context),
+                ),
+                _QuickAction(
+                  icon: Icons.link_rounded,
+                  label: 'Join code',
+                  color: AppColors.iris,
+                  onTap: () => openJoinGroup(context),
+                ),
+                _QuickAction(
+                  icon: Icons.search_rounded,
+                  label: 'Search',
+                  color: AppColors.amber,
+                  onTap: () => pushScreen(context, const SearchScreen()),
+                ),
+              ];
+              if (compact) {
+                return Column(
+                  children: [
+                    for (var i = 0; i < actions.length; i++) ...[
+                      if (i > 0) const SizedBox(height: 8),
+                      actions[i],
+                    ],
+                  ],
+                );
+              }
+              return Row(
+                children: [
+                  for (var i = 0; i < actions.length; i++) ...[
+                    if (i > 0) const SizedBox(width: 8),
+                    Expanded(child: actions[i]),
+                  ],
+                ],
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 12),
+        Reveal(
           delay: const Duration(milliseconds: 130),
-          child: Row(
-            children: [
-              Expanded(
-                child: MetricTile(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final narrow = constraints.maxWidth < 350;
+              final tiles = [
+                MetricTile(
                   label: '30-day spend',
                   value: money(home.spent30Cents, compact: true),
                   icon: Icons.local_fire_department_rounded,
                   color: AppColors.amber,
                   footnote: 'your share',
                 ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: MetricTile(
+                MetricTile(
                   label: 'Circles',
                   value: '${home.groupCount}',
                   icon: Icons.blur_circular_rounded,
                   color: AppColors.iris,
                   footnote: home.groupCount == 1 ? 'trip' : 'trips',
                 ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: MetricTile(
+                MetricTile(
                   label: 'Logged',
                   value: '${home.expensesAdded}',
                   icon: Icons.receipt_long_rounded,
                   color: AppColors.mint,
                   footnote: 'by you',
                 ),
-              ),
-            ],
+              ];
+              if (narrow) {
+                return Column(
+                  children: [
+                    for (var i = 0; i < tiles.length; i++) ...[
+                      if (i > 0) const SizedBox(height: 8),
+                      tiles[i],
+                    ],
+                  ],
+                );
+              }
+              return Row(
+                children: [
+                  for (var i = 0; i < tiles.length; i++) ...[
+                    if (i > 0) const SizedBox(width: 8),
+                    Expanded(child: tiles[i]),
+                  ],
+                ],
+              );
+            },
           ),
         ),
         Reveal(
@@ -564,6 +624,51 @@ class _MiniBalance extends StatelessWidget {
   }
 }
 
+class _QuickAction extends StatelessWidget {
+  const _QuickAction({
+    required this.icon,
+    required this.label,
+    required this.color,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return ScaleTap(
+      onTap: onTap,
+      child: Glass(
+        radius: 10,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+        borderColor: AppColors.glassBorder,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, size: 17, color: color),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.ink,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _FooterNote extends StatelessWidget {
   const _FooterNote({required this.groups});
 
@@ -589,7 +694,7 @@ class _FooterNote extends StatelessWidget {
             style: const TextStyle(
               fontSize: 10,
               height: 1.5,
-              color: Color(0x665E6B80),
+              color: AppColors.inkFaint,
             ),
           ),
         ),

@@ -312,6 +312,7 @@ class _GroupHero extends StatelessWidget {
                         cover: group.cover,
                         size: 66,
                         radiusFactor: 0.3,
+                        heroTag: 'group-cover-${group.id}',
                       ),
                       const SizedBox(width: 14),
                       Expanded(
