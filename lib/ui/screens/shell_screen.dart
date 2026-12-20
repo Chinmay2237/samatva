@@ -261,7 +261,7 @@ Future<TripGroup?> showGroupPicker(
           child: Glass(
             radius: 30,
             blur: 28,
-            borderColor: Colors.white.withValues(alpha: 0.12),
+            borderColor: AppColors.glassBorder,
             child: SafeArea(
               top: false,
               child: Column(
@@ -272,7 +272,7 @@ Future<TripGroup?> showGroupPicker(
                     width: 38,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.18),
+                      color: AppColors.glassBorder,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),

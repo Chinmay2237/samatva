@@ -633,7 +633,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
       radius: 22,
       blur: 0,
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
-      borderColor: Colors.white.withValues(alpha: 0.08),
+      borderColor: AppColors.glassBorder,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -786,11 +786,11 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                 borderRadius: BorderRadius.circular(7),
                 color: selected
                     ? AppColors.mint.withValues(alpha: 0.18)
-                    : Colors.white.withValues(alpha: 0.03),
+                    : AppColors.bg,
                 border: Border.all(
                   color: selected
                       ? AppColors.mint.withValues(alpha: 0.6)
-                      : Colors.white.withValues(alpha: 0.14),
+                      : AppColors.glassBorder,
                   width: 1.3,
                 ),
               ),
@@ -854,12 +854,12 @@ class _CategoryChip extends StatelessWidget {
         decoration: BoxDecoration(
           color: selected
               ? meta.color.withValues(alpha: 0.14)
-              : Colors.white.withValues(alpha: 0.03),
+              : AppColors.bg,
           borderRadius: BorderRadius.circular(11),
           border: Border.all(
             color: selected
                 ? meta.color.withValues(alpha: 0.4)
-                : Colors.white.withValues(alpha: 0.07),
+                : AppColors.glassBorder,
           ),
         ),
         child: Row(
@@ -906,7 +906,7 @@ class _MetaPill extends StatelessWidget {
         radius: 13,
         blur: 0,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
-        borderColor: Colors.white.withValues(alpha: 0.07),
+        borderColor: AppColors.glassBorder,
         child: Row(
           children: [
             Icon(icon, size: 14, color: AppColors.inkDim),
@@ -1026,9 +1026,9 @@ class _StepButton extends StatelessWidget {
         width: 25,
         height: 25,
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.05),
+          color: AppColors.bg,
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+          border: Border.all(color: AppColors.glassBorder),
         ),
         child: Icon(
           icon,

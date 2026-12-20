@@ -137,18 +137,18 @@ class _GlassFieldState extends State<GlassField> {
               )
             : widget.suffix,
         filled: true,
-        fillColor: Colors.white.withValues(alpha: 0.045),
+        fillColor: const Color(0xFF1E1E1E),
         contentPadding: EdgeInsets.symmetric(
           horizontal: widget.icon != null ? 4 : 16,
           vertical: widget.maxLines > 1 ? 14 : 17,
         ),
-        border: _border(Colors.white.withValues(alpha: 0.09)),
-        enabledBorder: _border(Colors.white.withValues(alpha: 0.09)),
+        border: _border(AppColors.glassBorder),
+        enabledBorder: _border(AppColors.glassBorder),
         focusedBorder: _border(
           AppColors.mint.withValues(alpha: 0.42),
           width: 1.4,
         ),
-        disabledBorder: _border(Colors.white.withValues(alpha: 0.05)),
+        disabledBorder: _border(AppColors.divider),
       ),
     );
 
@@ -161,7 +161,7 @@ class _GlassFieldState extends State<GlassField> {
 
   OutlineInputBorder _border(Color color, {double width = 1}) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(8),
       borderSide: BorderSide(color: color, width: width),
     );
   }

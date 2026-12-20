@@ -496,7 +496,7 @@ class _BalanceHero extends StatelessWidget {
                 Container(
                   width: 1,
                   height: 28,
-                  color: Colors.white.withValues(alpha: 0.07),
+                  color: AppColors.glassBorder,
                 ),
                 const SizedBox(width: 16),
                 Expanded(

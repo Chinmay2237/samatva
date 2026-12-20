@@ -43,7 +43,7 @@ class Avatar extends StatelessWidget {
           shape: BoxShape.circle,
           color: colors.last,
           border: Border.all(
-            color: Colors.white.withValues(alpha: 0.14),
+            color: AppColors.glassBorder,
             width: 1,
           ),
         ),
@@ -55,7 +55,7 @@ class Avatar extends StatelessWidget {
             fontSize: size * 0.34,
             fontWeight: FontWeight.w600,
             letterSpacing: -0.4,
-            color: Colors.white.withValues(alpha: 0.95),
+            color: AppColors.ink,
           ),
         ),
       ),

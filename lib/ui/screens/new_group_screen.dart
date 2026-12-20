@@ -211,7 +211,7 @@ class _NewGroupScreenState extends State<NewGroupScreen> {
                                       color: Colors.black.withValues(alpha: 0.22),
                                       borderRadius: BorderRadius.circular(18),
                                       border: Border.all(
-                                        color: Colors.white.withValues(alpha: 0.12),
+                                        color: AppColors.glassBorder,
                                       ),
                                     ),
                                     alignment: Alignment.center,

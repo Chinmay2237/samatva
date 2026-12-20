@@ -14,6 +14,14 @@ and adaptive layouts that fit everything from small phones to large tablets.
 - Money is stored as integer minor units (paise/cents) — every circle always
   sums to exactly zero.
 
+## Design system
+
+The app uses a matte VS Code Dark+ design language: editor surfaces
+(`#1E1E1E` / `#252526`), `#3C3C3C` hairline borders, `#D4D4D4` text and the
+`#007ACC` blue accent, with Dark+ syntax hues used sparingly. Icons are
+generated as flat, square/dense launchers with a balanced-split mark on a
+matte editor panel (see `android/app/src/main/res/mipmap-*` and `web/icons/`).
+
 ## Demo login
 
 ```
@@ -54,6 +62,34 @@ Default API addresses: web/desktop `http://localhost:8787` (or
 `127.0.0.1`), Android emulator `http://10.0.2.2:8787`. Override with
 `--dart-define=SAMATVA_API=http://<host>:8787`, or from inside the app via
 **Profile → Server** (persisted locally).
+
+### Hosted backend (free)
+
+For a phone on any network, the Dart API can be fronted by a free Cloudflare
+Quick Tunnel (no account required):
+
+```sh
+# 1. start the API
+cd backend
+SAMATVA_SECRET=<a-long-random-secret> dart run bin/server.dart --port 8787
+
+# 2. in another terminal, expose it publicly
+cloudflared tunnel --url http://127.0.0.1:8787
+# prints a URL like https://xxxx.trycloudflare.com
+```
+
+Then bake that URL into the app build:
+
+```sh
+flutter build apk --release --split-per-abi \
+  --dart-define=SAMATVA_API=https://xxxx.trycloudflare.com
+```
+
+For a permanent free deployment, `render.yaml` + `backend/Dockerfile` are
+included: import the repository as a Render Blueprint (Docker web service),
+set `SAMATVA_SECRET`, and point the app at the Render URL. Render's free
+plan sleeps when idle; attach a persistent disk if you need data to survive
+redeployments.
 
 ### 3. Production builds
 

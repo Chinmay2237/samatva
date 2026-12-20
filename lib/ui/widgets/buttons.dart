@@ -184,7 +184,7 @@ class GlassIconButton extends StatelessWidget {
       child: Glass(
         radius: size * 0.34,
         blur: 12,
-        borderColor: Colors.white.withValues(alpha: 0.12),
+        borderColor: AppColors.glassBorder,
         child: SizedBox(
           width: size,
           height: size,

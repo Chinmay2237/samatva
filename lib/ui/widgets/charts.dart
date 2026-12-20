@@ -96,7 +96,7 @@ class _BarPainter extends CustomPainter {
     final radius = Radius.circular(barWidth / 2);
 
     final grid = Paint()
-      ..color = Colors.white.withValues(alpha: 0.045)
+      ..color = AppColors.divider
       ..strokeWidth = 1;
     for (var i = 1; i <= 2; i++) {
       final y = size.height * (1 - i / 3);
@@ -239,7 +239,7 @@ class _DonutPainter extends CustomPainter {
     final trackPaint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = stroke
-      ..color = Colors.white.withValues(alpha: 0.05);
+      ..color = AppColors.divider;
     canvas.drawCircle(center, radius, trackPaint);
 
     if (total <= 0 || values.isEmpty) return;
@@ -310,7 +310,7 @@ class ProgressRing extends StatelessWidget {
                   value: animated,
                   stroke: stroke,
                   colors: colors,
-                  trackColor: trackColor ?? Colors.white.withValues(alpha: 0.06),
+                  trackColor: trackColor ?? AppColors.divider,
                 ),
               ),
               ?child,
@@ -440,7 +440,7 @@ class CategoryBarRow extends StatelessWidget {
                           Container(
                             height: 5,
                             decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.05),
+                              color: AppColors.divider,
                               borderRadius: BorderRadius.circular(4),
                             ),
                           ),

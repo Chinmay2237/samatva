@@ -9,8 +9,8 @@ class Reveal extends StatefulWidget {
     super.key,
     required this.child,
     this.delay = Duration.zero,
-    this.duration = const Duration(milliseconds: 620),
-    this.offset = const Offset(0, 18),
+    this.duration = const Duration(milliseconds: 420),
+    this.offset = const Offset(0, 10),
   });
 
   final Widget child;

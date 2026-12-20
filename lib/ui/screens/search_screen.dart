@@ -189,10 +189,10 @@ class _SearchScreenState extends State<SearchScreen> {
                       vertical: 9,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.04),
+                      color: AppColors.divider,
                       borderRadius: BorderRadius.circular(11),
                       border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.08),
+                        color: AppColors.glassBorder,
                       ),
                     ),
                     child: Text(

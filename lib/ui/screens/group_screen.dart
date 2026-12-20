@@ -468,7 +468,7 @@ class _HeroBalance extends StatelessWidget {
       radius: 18,
       blur: 22,
       padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
-      borderColor: Colors.white.withValues(alpha: 0.10),
+      borderColor: AppColors.glassBorder,
       child: Row(
         children: [
           Container(
@@ -677,7 +677,7 @@ class _ExpensesTab extends StatelessWidget {
                 Expanded(
                   child: Container(
                     height: 1,
-                    color: Colors.white.withValues(alpha: 0.06),
+                    color: AppColors.divider,
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -1178,7 +1178,7 @@ class _MemberSpendRow extends StatelessWidget {
                           children: [
                             Container(
                               height: 4,
-                              color: Colors.white.withValues(alpha: 0.05),
+                              color: AppColors.bg,
                             ),
                             FractionallySizedBox(
                               widthFactor: maxValue == 0

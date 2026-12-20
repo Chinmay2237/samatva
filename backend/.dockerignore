@@ -1,0 +1,9 @@
+.dart_tool/
+.packages
+build/
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.git/

@@ -182,7 +182,7 @@ class _ActivityViewState extends State<ActivityView> {
                             Expanded(
                               child: Container(
                                 height: 1,
-                                color: Colors.white.withValues(alpha: 0.06),
+                                color: AppColors.divider,
                               ),
                             ),
                             const SizedBox(width: 10),

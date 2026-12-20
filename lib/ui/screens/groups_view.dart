@@ -191,9 +191,9 @@ class _GroupsViewState extends State<GroupsView> {
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(18),
                           border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.09),
+                            color: AppColors.glassBorder,
                           ),
-                          color: Colors.white.withValues(alpha: 0.02),
+                          color: AppColors.bg,
                         ),
                         child: const Row(
                           children: [

@@ -587,9 +587,9 @@ class _PersonCard extends StatelessWidget {
                     height: 34,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Colors.white.withValues(alpha: 0.05),
+                      color: AppColors.divider,
                       border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.10),
+                        color: AppColors.glassBorder,
                       ),
                     ),
                     child: const Icon(

@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: samatva-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SAMATVA_SECRET
+        generateValue: true
+      - key: SAMATVA_DB
+        value: /app/data/samatva.db

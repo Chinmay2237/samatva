@@ -98,7 +98,7 @@ Future<T?> showGlassSheet<T>({
                       width: 38,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.18),
+                        color: AppColors.glassBorder,
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),
@@ -184,7 +184,7 @@ Future<bool> showGlassConfirm({
         child: Glass(
           radius: 26,
           blur: 26,
-          borderColor: Colors.white.withValues(alpha: 0.12),
+          borderColor: AppColors.glassBorder,
           padding: const EdgeInsets.all(22),
           child: Column(
             mainAxisSize: MainAxisSize.min,

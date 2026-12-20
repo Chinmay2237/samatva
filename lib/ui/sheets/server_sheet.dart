@@ -108,10 +108,10 @@ class _ServerFormState extends State<_ServerForm> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.05),
+                    color: AppColors.bg,
                     borderRadius: BorderRadius.circular(9),
                     border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.08),
+                      color: AppColors.glassBorder,
                     ),
                   ),
                   child: Text(
