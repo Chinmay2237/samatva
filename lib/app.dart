@@ -139,9 +139,9 @@ class _RootGateState extends State<RootGate> {
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: Brightness.light,
         statusBarBrightness: Brightness.dark,
-        systemNavigationBarColor: AppColors.bg,
+        systemNavigationBarColor: AppColors.bgLift,
         systemNavigationBarIconBrightness: Brightness.light,
-        systemNavigationBarDividerColor: Colors.transparent,
+        systemNavigationBarDividerColor: AppColors.glassBorder,
       ),
       child: AnimatedSwitcher(
         duration: reduced ? Duration.zero : const Duration(milliseconds: 650),

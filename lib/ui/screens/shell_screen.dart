@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../app.dart';
 import '../../core/api.dart';
@@ -54,8 +55,16 @@ class _ShellScreenState extends State<ShellScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.bg,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        systemNavigationBarColor: AppColors.bgLift,
+        systemNavigationBarIconBrightness: Brightness.light,
+        systemNavigationBarDividerColor: AppColors.glassBorder,
+      ),
+      child: Scaffold(
+        backgroundColor: AppColors.bg,
       body: AuroraBackground(
         child: SafeArea(
           bottom: false,
@@ -74,10 +83,11 @@ class _ShellScreenState extends State<ShellScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: _GlassNav(
-        index: _index,
-        onSelect: _go,
-        onAdd: _quickAdd,
+        bottomNavigationBar: _GlassNav(
+          index: _index,
+          onSelect: _go,
+          onAdd: _quickAdd,
+        ),
       ),
     );
   }
@@ -119,60 +129,40 @@ class _GlassNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bottom = MediaQuery.paddingOf(context).bottom;
-    return Padding(
-      padding: EdgeInsets.fromLTRB(14, 0, 14, 10 + bottom * 0.4),
+    // Native OS gesture area is respected; only elevated content gets inset.
+    final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
+    final compact = MediaQuery.sizeOf(context).width < 360;
+
+    return Container(
+      decoration: const BoxDecoration(
+        color: AppColors.bgLift,
+        border: Border(top: BorderSide(color: AppColors.glassBorder, width: 1)),
+      ),
+      padding: EdgeInsets.only(bottom: bottomInset),
       child: SizedBox(
-        height: 74,
+        height: compact ? 68 : 72,
         child: Stack(
-          clipBehavior: Clip.none,
-          alignment: Alignment.bottomCenter,
+          alignment: Alignment.center,
           children: [
-            Glass(
-              radius: 26,
-              borderColor: AppColors.glassBorder,
-              shadows: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.3),
-                  blurRadius: 16,
-                  offset: const Offset(0, 6),
-                ),
+            Row(
+              children: [
+                _item(0),
+                _item(1),
+                const SizedBox(width: 64),
+                _item(2),
+                _item(3),
               ],
-              child: SizedBox(
-                height: 66,
-                child: Row(
-                  children: [
-                    _item(0),
-                    _item(1),
-                    const SizedBox(width: 62),
-                    _item(2),
-                    _item(3),
-                  ],
-                ),
-              ),
             ),
             Positioned(
-              top: -18,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  GradientCircleButton(
-                    icon: Icons.add_rounded,
-                    size: 58,
-                    iconSize: 28,
-                    onTap: onAdd,
-                  ),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'LOG',
-                    style: TextStyle(
-                      fontSize: 8.5,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.2,
-                      color: AppColors.inkDim,
-                    ),
-                  ),
-                ],
+              top: 6,
+              child: Tooltip(
+                message: 'Log an expense',
+                child: GradientCircleButton(
+                  icon: Icons.add_rounded,
+                  size: compact ? 50 : 54,
+                  iconSize: 26,
+                  onTap: onAdd,
+                ),
               ),
             ),
           ],
@@ -189,47 +179,37 @@ class _GlassNav extends StatelessWidget {
         selected: selected,
         button: true,
         label: item.label,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
+        child: InkWell(
           onTap: () => onSelect(i),
-          child: SizedBox(
-            height: 66,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                AnimatedContainer(
-                  duration: const Duration(milliseconds: 220),
-                  curve: Curves.easeOutCubic,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 13,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    color: selected
-                        ? AppColors.mint.withValues(alpha: 0.12)
-                        : Colors.transparent,
-                  ),
-                  child: Icon(
-                    selected ? item.active : item.icon,
-                    size: 20,
-                    color:
-                        selected ? AppColors.mint : AppColors.inkFaint,
-                  ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeOutCubic,
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  color: selected
+                      ? AppColors.mint.withValues(alpha: 0.10)
+                      : Colors.transparent,
                 ),
-                const SizedBox(height: 3),
-                Text(
-                  item.label,
-                  style: TextStyle(
-                    fontSize: 9,
-                    fontWeight:
-                        selected ? FontWeight.w800 : FontWeight.w600,
-                    letterSpacing: 0.2,
-                    color: selected ? AppColors.ink : AppColors.inkFaint,
-                  ),
+                child: Icon(
+                  selected ? item.active : item.icon,
+                  size: 22,
+                  color: selected ? AppColors.mint : AppColors.inkDim,
                 ),
-              ],
-            ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                item.label,
+                style: TextStyle(
+                  fontSize: 10.5,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  color: selected ? AppColors.ink : AppColors.inkDim,
+                ),
+              ),
+            ],
           ),
         ),
       ),

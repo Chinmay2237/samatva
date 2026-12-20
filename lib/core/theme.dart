@@ -222,8 +222,9 @@ class AppTheme {
         systemOverlayStyle: SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
           statusBarIconBrightness: Brightness.light,
-          systemNavigationBarColor: Colors.transparent,
+          systemNavigationBarColor: AppColors.bgLift,
           systemNavigationBarIconBrightness: Brightness.light,
+          systemNavigationBarDividerColor: AppColors.glassBorder,
         ),
         titleTextStyle: TextStyle(
           fontFamily: 'Sora',
