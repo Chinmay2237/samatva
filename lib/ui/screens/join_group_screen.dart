@@ -274,7 +274,7 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
                                 const SizedBox(width: 10),
                                 Expanded(
                                   child: SecondaryButton(
-                                    label: 'Try GOA26X',
+                                    label: 'Use sample code',
                                     icon: Icons.local_fire_department_rounded,
                                     height: 46,
                                     accent: AppColors.amber,
@@ -290,7 +290,7 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
                             ),
                             const SizedBox(height: 22),
                             const Text(
-                              'The demo seed ships with GOA26X (Goa Trip ’26), FLAT4B (Flat 4B) and BRNCH7 (Sunday Brunch Club).',
+                              'Sample codes are available with the demo data.',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 10,

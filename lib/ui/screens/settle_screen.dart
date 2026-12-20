@@ -396,7 +396,7 @@ class _SettleScreenState extends State<SettleScreen> {
                             const SizedBox(height: 14),
                             GlassField(
                               controller: _note,
-                              hint: 'Note (optional) — UPI, cash, brunch',
+                              hint: 'Add a note (optional)',
                               icon: Icons.sticky_note_2_outlined,
                               textCapitalization: TextCapitalization.sentences,
                               enabled: !_busy,

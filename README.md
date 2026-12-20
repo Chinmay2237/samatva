@@ -18,9 +18,13 @@ and adaptive layouts that fit everything from small phones to large tablets.
 
 The app uses a matte VS Code Dark+ design language: editor surfaces
 (`#1E1E1E` / `#252526`), `#3C3C3C` hairline borders, `#D4D4D4` text and the
-`#007ACC` blue accent, with Dark+ syntax hues used sparingly. Icons are
-generated as flat, square/dense launchers with a balanced-split mark on a
-matte editor panel (see `android/app/src/main/res/mipmap-*` and `web/icons/`).
+`#007ACC` blue accent, with Dark+ syntax hues used sparingly. Layouts adapt
+from 320dp phones to wide screens: a compact bottom bar on phones and a
+macOS-like source-list rail on tablets/desktop. Field hints are generic and
+instruction-led (no one-off examples), with Indian currency formatting (`₹`,
+lakh/crore grouping) out of the box. Icons are generated as flat,
+square/dense launchers with a balanced-split mark on a matte editor panel
+(see `android/app/src/main/res/mipmap-*` and `web/icons/`).
 
 ## Demo login
 

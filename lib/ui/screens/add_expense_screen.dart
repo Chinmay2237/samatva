@@ -375,7 +375,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                             const SizedBox(height: 18),
                             GlassField(
                               controller: _description,
-                              hint: 'What was it for?',
+                              hint: 'Expense description',
                               icon: Icons.receipt_long_rounded,
                               textCapitalization: TextCapitalization.sentences,
                               textInputAction: TextInputAction.next,
@@ -599,7 +599,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     const SizedBox(height: 12),
                     GlassField(
                       controller: controller,
-                      hint: 'e.g. includes the tip',
+                      hint: 'Add a note (optional)',
                       maxLines: 3,
                       autofocus: true,
                     ),

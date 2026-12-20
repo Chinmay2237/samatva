@@ -102,7 +102,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     Expanded(
                       child: GlassSearchBar(
                         controller: _controller,
-                        hint: 'Search every expense',
+                        hint: 'Search expenses',
                         autofocus: true,
                         onChanged: _onChanged,
                         onClear: () => setState(() {

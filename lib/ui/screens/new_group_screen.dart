@@ -259,7 +259,7 @@ class _NewGroupScreenState extends State<NewGroupScreen> {
                             GlassField(
                               controller: _name,
                               label: 'Circle name',
-                              hint: 'Goa Trip ’27',
+                              hint: 'Circle name',
                               icon: Icons.edit_rounded,
                               textCapitalization: TextCapitalization.words,
                               textInputAction: TextInputAction.next,
@@ -408,7 +408,7 @@ class _NewGroupScreenState extends State<NewGroupScreen> {
                             GlassField(
                               controller: _budget,
                               label: 'Budget (optional)',
-                              hint: '60000',
+                              hint: 'Amount',
                               icon: Icons.savings_outlined,
                               prefixText: currencySymbol(_currency),
                               keyboardType:
@@ -425,7 +425,7 @@ class _NewGroupScreenState extends State<NewGroupScreen> {
                                 Expanded(
                                   child: GlassField(
                                     controller: _email,
-                                    hint: 'friend@email.com',
+                                    hint: 'Email address',
                                     icon: Icons.alternate_email_rounded,
                                     keyboardType: TextInputType.emailAddress,
                                     textInputAction: TextInputAction.done,

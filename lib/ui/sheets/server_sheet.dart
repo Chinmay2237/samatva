@@ -87,7 +87,7 @@ class _ServerFormState extends State<_ServerForm> {
         GlassField(
           controller: _url,
           label: 'Base URL',
-          hint: 'http://192.168.1.4:8787',
+          hint: 'Server address',
           icon: Icons.dns_rounded,
           keyboardType: TextInputType.url,
           textInputAction: TextInputAction.done,

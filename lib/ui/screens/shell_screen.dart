@@ -10,6 +10,7 @@ import '../widgets/aurora_background.dart';
 import '../widgets/buttons.dart';
 import '../widgets/common.dart';
 import '../widgets/glass.dart';
+import '../widgets/logo.dart';
 import '../widgets/motion.dart';
 import 'activity_view.dart';
 import 'groups_view.dart';
@@ -65,28 +66,46 @@ class _ShellScreenState extends State<ShellScreen> {
       ),
       child: Scaffold(
         backgroundColor: AppColors.bg,
-      body: AuroraBackground(
-        child: SafeArea(
-          bottom: false,
-          child: IndexedStack(
-            index: _index,
-            children: [
-              HomeView(
-                onOpenGroups: () => _go(1),
-                onOpenProfile: () => _go(3),
-                onOpenActivity: () => _go(2),
-              ),
-              const GroupsView(),
-              const ActivityView(),
-              const ProfileView(),
-            ],
-          ),
+        body: LayoutBuilder(
+          builder: (context, constraints) {
+            final pages = IndexedStack(
+              index: _index,
+              children: [
+                HomeView(
+                  onOpenGroups: () => _go(1),
+                  onOpenProfile: () => _go(3),
+                  onOpenActivity: () => _go(2),
+                ),
+                const GroupsView(),
+                const ActivityView(),
+                const ProfileView(),
+              ],
+            );
+            if (constraints.maxWidth >= 900) {
+              return Row(
+                children: [
+                  _SideNav(index: _index, onSelect: _go, onAdd: _quickAdd),
+                  Expanded(
+                    child: AuroraBackground(
+                      child: SafeArea(child: pages),
+                    ),
+                  ),
+                ],
+              );
+            }
+            return AuroraBackground(
+              child: SafeArea(bottom: false, child: pages),
+            );
+          },
         ),
-      ),
-        bottomNavigationBar: _GlassNav(
-          index: _index,
-          onSelect: _go,
-          onAdd: _quickAdd,
+        bottomNavigationBar: LayoutBuilder(
+          builder: (context, constraints) => constraints.maxWidth >= 900
+              ? const SizedBox.shrink()
+              : _GlassNav(
+                  index: _index,
+                  onSelect: _go,
+                  onAdd: _quickAdd,
+                ),
         ),
       ),
     );
@@ -104,7 +123,7 @@ class _GlassNav extends StatelessWidget {
   final ValueChanged<int> onSelect;
   final VoidCallback onAdd;
 
-  static const _items = <({IconData icon, IconData active, String label})>[
+  static const items = <({IconData icon, IconData active, String label})>[
     (
       icon: Icons.home_outlined,
       active: Icons.home_rounded,
@@ -173,7 +192,7 @@ class _GlassNav extends StatelessWidget {
 
   Widget _item(int i) {
     final selected = index == i;
-    final item = _items[i];
+    final item = items[i];
     return Expanded(
       child: Semantics(
         selected: selected,
@@ -342,4 +361,100 @@ Future<TripGroup?> showGroupPicker(
       ),
     ),
   );
+}
+
+/// Desktop/tablet-style ([NavigationRail]) navigation for wide screens —
+/// a macOS-like source-list experience.
+class _SideNav extends StatelessWidget {
+  const _SideNav({
+    required this.index,
+    required this.onSelect,
+    required this.onAdd,
+  });
+
+  final int index;
+  final ValueChanged<int> onSelect;
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    final items = _GlassNav.items;
+    return Container(
+      width: 116,
+      color: AppColors.bgLift,
+      child: SafeArea(
+        child: Column(
+          children: [
+            const SizedBox(height: 18),
+            SamatvaMark(size: 36),
+            const SizedBox(height: 28),
+            for (var i = 0; i < items.length; i++)
+              _RailItem(
+                item: items[i],
+                selected: index == i,
+                onTap: () => onSelect(i),
+              ),
+            const Spacer(),
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: GradientCircleButton(
+                icon: Icons.add_rounded,
+                size: 46,
+                iconSize: 24,
+                onTap: onAdd,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RailItem extends StatelessWidget {
+  const _RailItem({
+    required this.item,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final ({IconData icon, IconData active, String label}) item;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(8),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          decoration: BoxDecoration(
+            color: selected ? AppColors.mint.withValues(alpha: 0.12) : null,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Column(
+            children: [
+              Icon(
+                selected ? item.active : item.icon,
+                size: 20,
+                color: selected ? AppColors.mint : AppColors.inkDim,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                item.label,
+                style: TextStyle(
+                  fontSize: 10.5,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  color: selected ? AppColors.ink : AppColors.inkDim,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

@@ -287,7 +287,7 @@ class _GroupSettingsBodyState extends State<_GroupSettingsBody> {
             Expanded(
               child: GlassField(
                 controller: _budget,
-                hint: 'Optional, e.g. 60000',
+                hint: 'Optional amount',
                 icon: Icons.savings_outlined,
                 prefixText: currencySymbol(currency),
                 keyboardType: const TextInputType.numberWithOptions(
@@ -371,7 +371,7 @@ class _GroupSettingsBodyState extends State<_GroupSettingsBody> {
             Expanded(
               child: GlassField(
                 controller: _email,
-                hint: 'friend@email.com',
+                hint: 'Email address',
                 icon: Icons.alternate_email_rounded,
                 keyboardType: TextInputType.emailAddress,
                 enabled: !_busy,
